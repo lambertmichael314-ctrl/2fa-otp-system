@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Access // 2FA Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="auth-card">
+        <header>
+            <div class="shield-icon">🛡️</div>
+            <h1>Two-Factor Authentication</h1>
+            <p>Enter the 6-digit code from your authenticator app.</p>
+        </header>
+
+        <section class="otp-input-area">
+            <input type="text" id="otp-code" placeholder="000000" maxlength="6" autofocus>
+            <button id="verify-btn">VERIFY IDENTITY</button>
+        </section>
+
+        <div id="response-msg" class="message hidden"></div>
+
+        <div class="test-bench">
+            <label>DEVELOPER TEST SECRET:</label>
+            <code>{{ secret }}</code>
+            <p>Enter this into Google Authenticator or a TOTP generator.</p>
+        </div>
+
+        <footer>
+            <p>PORTAL_SECURE_v{{ version }} | TOTP Protocol Active</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
